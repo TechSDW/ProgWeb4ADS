@@ -9,6 +9,7 @@ form input, textarea{
     margin-left: 2em;
     border-radius: .5em;
     padding: .3em;
+    background-color: rgb(168, 163, 163);
 }
 
 textarea{

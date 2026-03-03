@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Giga:wght@100..900&display=swap');
 
 body{
     background-color: black;
@@ -79,6 +80,7 @@ main{
 
 main h1{
     color: #66d366;
+    font-family: "Lexend Giga";
 }
 
 main h2{
@@ -89,9 +91,9 @@ main p, li{
     margin: 0em 3em;
 }
 
-/* Responsividade para a NavBar */
-
 @media (max-width: 800px) {
+    /* Responsividade para a NavBar */
+
     nav {
         position: relative;
         justify-content: space-between;
@@ -124,5 +126,10 @@ main p, li{
     .nav-links a {
         font-size: 1.2em;
         padding: 0.5em 0;
+    }
+
+    /* Ajuste no espaçamento da margem do conteúdo */
+    main{
+        margin: .5em 2em;
     }
 }
