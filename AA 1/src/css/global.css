@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap');
+
+body{
+    background-color: black;
+    color: #cebfb5;
+    font-family: "SN Pro", sans-serif;
+    margin: 0;
+}
+
+/* Oculta o ícone de sanduíche */
+
+.menu-toggle{
+    display: none;
+}
+
+.menu-icon{
+    display: none;
+    font-size: 2em;
+    cursor: pointer;
+}
+
+/* Barra de Navegação */
+
+.nav-links{
+    display: flex;
+    gap: 1.5em;
+}
+
+nav{
+    display: flex;
+    position: relative;
+    justify-content: flex-end;
+    padding: 1.5em 2em;
+    background: linear-gradient(0deg, black 0%, #249612 40%, #258b15 100%);
+    color: #d2e4df;
+    height: 5em;
+}
+
+nav a{
+    position: relative;
+    height: 30px;
+    font-size: 1.3em;
+    text-decoration: none;
+    color: currentColor;
+}
+
+.navbtn-active{
+    color: #ffffff;
+    padding-bottom: 1px;
+    border-bottom: 3px solid #ffffff;
+}
+
+/* Barra de Navegação - Animações */
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 3px;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover{
+    color: #ffffff;
+}
+
+/* Conteúdo Principal */
+
+main{
+    margin: .5em 5em;
+}
+
+main h1{
+    color: #66d366;
+}
+
+main h2{
+    color: #a7eba7;
+}
+
+main p, li{
+    margin: 0em 3em;
+}
+
+/* Responsividade para a NavBar */
+
+@media (max-width: 800px) {
+    nav {
+        position: relative;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-icon {
+        display: block;
+        color: white;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 5em;
+        right: 0;
+        background: linear-gradient(0deg, black 0%, #249612 40%, #258b15 100%);
+        flex-direction: column;
+        width: 200px;
+        padding: 1.5em;
+        transform: translateX(100%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .menu-toggle:checked + .menu-icon + .nav-links {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .nav-links a {
+        font-size: 1.2em;
+        padding: 0.5em 0;
+    }
+}

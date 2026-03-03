@@ -1,0 +1,22 @@
+.main-info{
+    display: flex;
+    gap: 10em;
+    justify-content: center;
+    margin-top: 3em;
+}
+
+.main-info img{
+    width: 200px;
+}
+
+.main-info section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 800px) {
+    .main-info{
+        flex-direction: column;
+    }
+}
