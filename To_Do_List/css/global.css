@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Delius&family=Fuzzy+Bubbles:wght@400;700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+html{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(170deg,rgb(154, 235, 235) 0%, rgb(125, 214, 195) 50%, rgb(148, 226, 169) 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: "Nunito";
+}
+
+h1, h2{
+    font-weight: normal;
+    font-family: "Fuzzy Bubbles";
+    margin: 0;
+}
+
+button{
+    cursor: pointer;
+}

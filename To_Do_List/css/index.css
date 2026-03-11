@@ -1,0 +1,57 @@
+body{
+    overflow: hidden;
+}
+
+main{
+    display: flex;
+    color: white;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.logo{
+    width: 70px;
+    padding: 20px;
+    border: 5px solid white;
+    border-radius: 30px;
+    margin-bottom: 50px;
+}
+
+.title{
+    font-size: 3em;
+}
+
+.subtitle{
+    font-size: 1.2em;
+    color: rgb(247, 247, 247);
+    margin-bottom: 3em;
+}
+
+.intro-btn{
+    display: flex;
+    gap: 5px;
+    font-family: "Delius";
+    color: currentColor;
+    text-decoration: none;
+    background: linear-gradient(100deg,rgb(38, 151, 204) 0%, rgb(59, 183, 221) 50%, rgb(80, 216, 221) 100%);;
+    background-size: 200%;
+    background-position: left;
+    padding: 1em 3em;
+    border-radius: 15px;
+    border: 2px solid white;
+    box-shadow: 4px 3px;
+    cursor: pointer;
+    transition: 1s;
+}
+
+.intro-btn svg{
+    width: 20px;
+}
+
+.intro-btn:hover{
+    background-position: right;
+    padding: 1.3em 3.3em;
+    gap: 1em;
+}
