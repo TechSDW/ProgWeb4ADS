@@ -1,0 +1,117 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import { Navbar } from '../../components/Navbar';
+import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
+
+export function CidadeCreate() {
+  const [nome, setNome] = useState('');
+  const [pais, setPais] = useState('');
+  const navigate = useNavigate();
+
+  const paises = ['Brasil', 'Argentina', 'Estados Unidos', 'Canadá', 'França', 'Alemanha', 'Japão', 'China'];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Criando cidade:', nome, 'em', pais);
+    navigate('/home');
+  };
+
+  return (
+    <div className="relative size-full overflow-hidden bg-black flex flex-col animate-in slide-in-from-bottom duration-700">
+      <div className="absolute inset-0">
+        <ImageWithFallback
+          src="https://images.unsplash.com/photo-1777047023579-5007a6d402bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxFYXJ0aCUyMGZyb20lMjBzcGFjZSUyMHBsYW5ldCUyMGJsdWV8ZW58MXx8fHwxNzc4NjA5NDkzfDA&ixlib=rb-4.1.0&q=80&w=1080"
+          alt="Earth from space"
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/70 via-blue-900/60 to-black/90"></div>
+      </div>
+
+      <div className="absolute inset-0">
+        {[...Array(40)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              opacity: Math.random() * 0.7 + 0.3,
+            }}
+          ></div>
+        ))}
+      </div>
+
+      <Navbar />
+
+      <div className="relative z-10 flex-1 flex items-center justify-center px-6">
+        <div className="w-full max-w-2xl">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl mb-2 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+              Criar Cidade
+            </h1>
+            <p className="text-blue-200/70">Adicione uma nova cidade ao sistema</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="backdrop-blur-md bg-gradient-to-br from-purple-900/40 to-blue-900/30 border border-purple-500/30 rounded-2xl p-8 space-y-6">
+            <div>
+              <label htmlFor="nome" className="block text-sm mb-3 text-blue-100">
+                Nome da Cidade
+              </label>
+              <input
+                type="text"
+                id="nome"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                className="w-full px-4 py-4 bg-black/40 border border-purple-500/40 rounded-lg text-white placeholder-blue-300/50 focus:outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-500/20 transition-all"
+                placeholder="Ex: São Paulo"
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="pais" className="block text-sm mb-3 text-blue-100">
+                País
+              </label>
+              <div className="relative">
+                <select
+                  id="pais"
+                  value={pais}
+                  onChange={(e) => setPais(e.target.value)}
+                  className="w-full px-4 py-4 bg-black/40 border border-purple-500/40 rounded-lg text-white focus:outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-500/20 transition-all appearance-none cursor-pointer"
+                  required
+                >
+                  <option value="">Selecione um país</option>
+                  {paises.map((p) => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <svg className="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button
+                type="button"
+                onClick={() => navigate('/home')}
+                className="flex-1 py-4 bg-black/40 border border-purple-500/40 text-blue-100 rounded-lg hover:bg-purple-900/30 transition-all duration-300"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                className="flex-1 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white rounded-lg transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/50"
+              >
+                Criar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
