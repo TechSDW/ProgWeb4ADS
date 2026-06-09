@@ -1,14 +1,22 @@
 import { useState, useRef, useEffect } from 'react';
 
+type SelectOption = string | { label: string; value: string };
+
 interface AutocompleteSelectProps {
   id: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
-  options: string[];
+  options: SelectOption[];
   placeholder: string;
   required?: boolean;
 }
+
+const getOptionLabel = (option: SelectOption) =>
+  typeof option === 'string' ? option : option.label;
+
+const getOptionValue = (option: SelectOption) =>
+  typeof option === 'string' ? option : option.value;
 
 export function AutocompleteSelect({
   id,
@@ -30,7 +38,7 @@ export function AutocompleteSelect({
 
   useEffect(() => {
     const filtered = options.filter((option) =>
-      option.toLowerCase().includes(inputValue.toLowerCase())
+      getOptionLabel(option).toLowerCase().includes(inputValue.toLowerCase())
     );
     setFilteredOptions(filtered);
   }, [inputValue, options]);
@@ -53,9 +61,10 @@ export function AutocompleteSelect({
     setIsOpen(true);
   };
 
-  const handleSelectOption = (option: string) => {
-    setInputValue(option);
-    onChange(option);
+  const handleSelectOption = (option: SelectOption) => {
+    const label = getOptionLabel(option);
+    setInputValue(label);
+    onChange(label);
     setIsOpen(false);
   };
 
@@ -78,16 +87,20 @@ export function AutocompleteSelect({
 
       {isOpen && filteredOptions.length > 0 && (
         <div className="absolute top-full left-0 right-0 mt-2 max-h-48 bg-gradient-to-br from-purple-900/95 to-blue-900/95 backdrop-blur-md border border-purple-500/30 rounded-lg shadow-2xl overflow-y-auto z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-          {filteredOptions.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => handleSelectOption(option)}
-              className="w-full text-left px-4 py-3 text-blue-100 hover:bg-purple-600/40 hover:text-white transition-all duration-200"
-            >
-              {option}
-            </button>
-          ))}
+          {filteredOptions.map((option) => {
+            const label = getOptionLabel(option);
+            const value = getOptionValue(option);
+            return (
+              <button
+                key={value}
+                type="button"
+                onClick={() => handleSelectOption(option)}
+                className="w-full text-left px-4 py-3 text-blue-100 hover:bg-purple-600/40 hover:text-white transition-all duration-200"
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       )}
 

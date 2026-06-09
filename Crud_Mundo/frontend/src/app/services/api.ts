@@ -1,6 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
-type EntityType = 'continente' | 'pais' | 'cidade';
+export type EntityType = 'continente' | 'pais' | 'cidade';
 
 export interface PaginatedResponse<T> {
   page: number;

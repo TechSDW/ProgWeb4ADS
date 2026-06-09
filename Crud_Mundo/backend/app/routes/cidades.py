@@ -2,7 +2,9 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app.db import db
 from app.schemas import CidadeInput
-from app.services.external_apis import build_google_maps_image_url, get_weather_by_city_name
+import json
+
+from app.services.external_apis import build_static_map_image_url, get_weather_by_city_name
 
 router = APIRouter(prefix="/cidades", tags=["Cidades"])
 
@@ -13,8 +15,13 @@ async def create_cidade(payload: CidadeInput):
     if not pais:
         raise HTTPException(status_code=404, detail="País não encontrado")
 
-    weather_desc, weather_temp = await get_weather_by_city_name(payload.nome)
-    map_image_url = build_google_maps_image_url(payload.latitude, payload.longitude)
+    # obter código ISO2 do país para maior precisão na busca pelo clima
+    country_iso2 = None
+    if pais:
+        country_iso2 = pais.get("codigoIso2") if isinstance(pais, dict) else getattr(pais, "codigoIso2", None)
+
+    weather_data = await get_weather_by_city_name(payload.nome, country_iso2)
+    map_image_url = build_static_map_image_url(payload.latitude, payload.longitude)
 
     cidade = await db.cidade.create(
         data={
@@ -22,8 +29,8 @@ async def create_cidade(payload: CidadeInput):
             "populacao": payload.populacao,
             "latitude": payload.latitude,
             "longitude": payload.longitude,
-            "weather": weather_desc,
-            "weatherTemp": weather_temp,
+            "weather": json.dumps(weather_data) if weather_data else None,
+            "weatherTemp": weather_data.get("temp") if weather_data else None,
             "mapImageUrl": map_image_url,
             "paisId": payload.pais_id,
         }
@@ -69,8 +76,14 @@ async def update_cidade(cidade_id: str, payload: CidadeInput):
     if not pais:
         raise HTTPException(status_code=404, detail="País não encontrado")
 
-    weather_desc, weather_temp = await get_weather_by_city_name(payload.nome)
-    map_image_url = build_google_maps_image_url(payload.latitude, payload.longitude)
+    # buscar país para melhorar precisão do clima
+    pais = await db.pais.find_unique(where={"id": payload.pais_id})
+    country_iso2 = None
+    if pais:
+        country_iso2 = pais.get("codigoIso2") if isinstance(pais, dict) else getattr(pais, "codigoIso2", None)
+
+    weather_data = await get_weather_by_city_name(payload.nome, country_iso2)
+    map_image_url = build_static_map_image_url(payload.latitude, payload.longitude)
 
     return await db.cidade.update(
         where={"id": cidade_id},
@@ -79,8 +92,8 @@ async def update_cidade(cidade_id: str, payload: CidadeInput):
             "populacao": payload.populacao,
             "latitude": payload.latitude,
             "longitude": payload.longitude,
-            "weather": weather_desc,
-            "weatherTemp": weather_temp,
+            "weather": json.dumps(weather_data) if weather_data else None,
+            "weatherTemp": weather_data.get("temp") if weather_data else None,
             "mapImageUrl": map_image_url,
             "paisId": payload.pais_id,
         },

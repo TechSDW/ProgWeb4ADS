@@ -3,6 +3,8 @@ import { Navbar } from '../components/Navbar';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { FallingStars } from '../components/FallingStars';
 import { ContinenteModal } from '../components/ContinenteModal';
+import { ItemDetailModal } from '../components/ItemDetailModal';
+import { DetailButton } from '../components/DetailButton';
 import { Continente, listContinentes, searchContinentes } from '../services/api';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -19,6 +21,7 @@ export function Continentes() {
     mode: 'create' | 'update' | 'delete';
     selectedId?: string;
   }>({ isOpen: false, mode: 'create' });
+  const [detailItem, setDetailItem] = useState<Continente | null>(null);
 
   const itemsPerPage = 5;
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
@@ -117,6 +120,7 @@ export function Continentes() {
                     <p className="text-blue-200/70 text-sm">{continente.descricao || 'Sem descrição cadastrada'}</p>
                   </div>
                   <div className="flex gap-2 ml-4">
+                    <DetailButton onClick={() => setDetailItem(continente)} />
                     <button
                       onClick={() => handleUpdate(continente.id)}
                       className="p-2 bg-blue-600/40 hover:bg-blue-600/60 text-blue-100 rounded-lg transition-all duration-200"
@@ -176,6 +180,13 @@ export function Continentes() {
           )}
         </div>
       </div>
+
+      <ItemDetailModal
+        isOpen={detailItem !== null}
+        onClose={() => setDetailItem(null)}
+        entityType="continente"
+        item={detailItem}
+      />
 
       <ContinenteModal
         isOpen={modalConfig.isOpen}

@@ -43,5 +43,5 @@ uvicorn app.main:app --reload
 ## APIs externas utilizadas
 
 - Clima: OpenWeather API (campo `weather` e `weatherTemp` em cidades)
-- Bandeiras: FlagCDN usando `codigo_iso2` em países
-- Imagem de mapa: Google Maps Static API (campo `mapImageUrl` em cidades)
+- Bandeiras: REST Countries API e FlagCDN usando `codigo_iso2` em países
+- Imagem de mapa: OpenStreetMap Static Map (campo `mapImageUrl` em cidades)

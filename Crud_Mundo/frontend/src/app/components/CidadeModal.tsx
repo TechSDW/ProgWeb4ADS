@@ -244,7 +244,7 @@ export function CidadeModal({ isOpen, onClose, mode, selectedId: initialSelected
                 label="País"
                 value={pais}
                 onChange={setPais}
-                options={paises}
+                options={paises.map((item) => ({ value: item.id, label: item.nome }))}
                 placeholder="Digite para buscar país..."
                 required
               />

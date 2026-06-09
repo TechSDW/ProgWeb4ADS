@@ -3,6 +3,8 @@ import { Navbar } from '../components/Navbar';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { FallingStars } from '../components/FallingStars';
 import { PaisModal } from '../components/PaisModal';
+import { ItemDetailModal } from '../components/ItemDetailModal';
+import { DetailButton } from '../components/DetailButton';
 import { Pais, listPaises, searchPaises } from '../services/api';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -19,6 +21,7 @@ export function Paises() {
     mode: 'create' | 'update' | 'delete';
     selectedId?: string;
   }>({ isOpen: false, mode: 'create' });
+  const [detailItem, setDetailItem] = useState<Pais | null>(null);
 
   const itemsPerPage = 5;
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
@@ -122,6 +125,7 @@ export function Paises() {
                     </div>
                   </div>
                   <div className="flex gap-2 ml-4">
+                    <DetailButton onClick={() => setDetailItem(pais)} />
                     <button
                       onClick={() => handleUpdate(pais.id)}
                       className="p-2 bg-blue-600/40 hover:bg-blue-600/60 text-blue-100 rounded-lg transition-all duration-200"
@@ -181,6 +185,13 @@ export function Paises() {
           )}
         </div>
       </div>
+
+      <ItemDetailModal
+        isOpen={detailItem !== null}
+        onClose={() => setDetailItem(null)}
+        entityType="pais"
+        item={detailItem}
+      />
 
       <PaisModal
         isOpen={modalConfig.isOpen}
