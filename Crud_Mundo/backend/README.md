@@ -1,31 +1,63 @@
 # Backend CRUD Mundo
 
-API em Python com FastAPI + Prisma + PostgreSQL.
+API em TypeScript com Express + Prisma + PostgreSQL.
 
-## 1) Instalação
+## Requisitos
+
+- Node.js 18 ou superior
+- PostgreSQL
+
+## Instalação
+
+1. Entre na pasta do backend:
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+cd backend
 ```
 
-## 2) Configuração
-
-1. Copie `.env.example` para `.env`.
-2. Ajuste `DATABASE_URL`, `JWT_SECRET` e as chaves de API externas.
-
-## 3) Prisma + banco
+2. Instale as dependências:
 
 ```bash
-prisma generate
-prisma db push
+npm install
 ```
 
-## 4) Rodar a API
+3. Gere o cliente Prisma:
 
 ```bash
-uvicorn app.main:app --reload
+npx prisma generate
+```
+
+4. Crie ou atualize o esquema no banco de dados:
+
+```bash
+npx prisma db push
+```
+
+## Configuração
+
+1. Copie o arquivo de exemplo:
+
+```bash
+copy .env.example .env
+```
+
+2. Atualize as variáveis em `.env`:
+
+- `DATABASE_URL`
+- `JWT_SECRET`
+- `OPENWEATHER_API_KEY`
+
+## Executar o backend em desenvolvimento
+
+```bash
+npm run dev
+```
+
+## Executar em produção
+
+```bash
+npm run build
+npm start
 ```
 
 ## Endpoints principais
@@ -37,11 +69,12 @@ uvicorn app.main:app --reload
   - `/continentes`
   - `/paises`
   - `/cidades`
-- Busca paginada por nome:
+- Busca global:
   - `/search?entity=continente|pais|cidade&name=...&page=1&page_size=10`
 
 ## APIs externas utilizadas
 
-- Clima: OpenWeather API (campo `weather` e `weatherTemp` em cidades)
-- Bandeiras: REST Countries API e FlagCDN usando `codigo_iso2` em países
-- Imagem de mapa: OpenStreetMap Static Map (campo `mapImageUrl` em cidades)
+- OpenWeather API
+- REST Countries API
+- FlagCDN
+- OpenStreetMap Static Map
